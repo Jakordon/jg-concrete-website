@@ -153,7 +153,7 @@ a { color: inherit; }
 .logo-text {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #111;
+  color: var(--maroon);
   letter-spacing: -0.3px;
 }
 .logo-text strong { color: #111; font-weight: 900; }
@@ -1156,6 +1156,7 @@ a { color: inherit; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .nav-right .btn { display: none; }
   .nav-toggle { display: block; }
+  .logo-text { font-size: 1.15rem; }
   .hero-btns { flex-direction: column; }
   .hero-btns .btn { text-align: center; }
   .section { padding: 56px 0; }

@@ -40,7 +40,7 @@ if (form) {
         form.reset();
       }, 4000);
     } catch (err) {
-      btn.textContent = 'Something went wrong — try again';
+      btn.textContent = 'Something went wrong. Please try again';
       btn.style.background = '#a33';
       btn.style.borderColor = '#a33';
       setTimeout(() => {
