@@ -4,8 +4,53 @@ if (toggle && mobileNav) {
   toggle.addEventListener('click', () => {
     const open = mobileNav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
+    if (!open) {
+      mobileNav.querySelectorAll('.mobile-acc-btn').forEach((btn) => {
+        btn.setAttribute('aria-expanded', 'false');
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (panel) {
+          panel.hidden = true;
+          panel.classList.remove('open');
+        }
+      });
+    }
+  });
+  mobileNav.querySelectorAll('.mobile-acc-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      if (panel) {
+        panel.hidden = !open;
+        panel.classList.toggle('open', open);
+      }
+    });
   });
 }
+
+document.querySelectorAll('.nav-links .drop').forEach((drop) => {
+  const btn = drop.querySelector('button');
+  if (!btn) return;
+  const setOpen = (open) => btn.setAttribute('aria-expanded', String(open));
+  drop.addEventListener('mouseenter', () => setOpen(true));
+  drop.addEventListener('mouseleave', () => setOpen(false));
+  drop.addEventListener('focusin', () => setOpen(true));
+  drop.addEventListener('focusout', (e) => {
+    if (!drop.contains(e.relatedTarget)) setOpen(false);
+  });
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    setOpen(open);
+    drop.classList.toggle('open', open);
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setOpen(false);
+      drop.classList.remove('open');
+      btn.blur();
+    }
+  });
+});
 
 const form = document.getElementById('quoteForm');
 if (form) {
