@@ -30,7 +30,7 @@
       <a href="/" class="logo"><img src="images/logo-flag.png" alt="Major Concrete Solutions" width="900" height="601" /></a>
       <nav class="nav-links" aria-label="Primary">
         <div class="drop">
-          <button type="button" aria-haspopup="true">Services</button>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Services</button>
           <div class="drop-menu">
             <a href="services.html">All services</a>
             <a href="concrete-driveways.html">Concrete driveways</a>
@@ -40,7 +40,7 @@
           </div>
         </div>
         <div class="drop">
-          <button type="button" aria-haspopup="true">Service areas</button>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Service areas</button>
           <div class="drop-menu">
             <a href="service-areas.html">All service areas</a>
             <a href="rockwall-tx.html">Rockwall</a>
@@ -55,24 +55,34 @@
         <a href="blog.html">Blog</a>
         <a href="contact.html" class="btn btn-red">Free Estimate</a>
       </nav>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
     </div>
-    <div class="nav-mobile">
-      <a href="services.html">Services</a>
-      <a href="concrete-driveways.html">Driveways</a>
-      <a href="concrete-patios.html">Patios</a>
-      <a href="commercial-concrete.html">Commercial concrete</a>
-      <a href="commercial-paving.html">Commercial paving</a>
-      <a href="service-areas.html">Service areas</a>
-      <a href="rockwall-tx.html">Rockwall</a>
-      <a href="fate-tx.html">Fate</a>
-      <a href="royse-city-tx.html">Royse City</a>
-      <a href="lavon-tx.html">Lavon</a>
-      <a href="terrell-tx.html">Terrell</a>
+    <div class="nav-mobile" id="mobileNav">
+      <div class="mobile-acc">
+        <button type="button" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobile-services">Services <span class="chevron" aria-hidden="true">▾</span></button>
+        <div class="mobile-acc-panel" id="mobile-services" hidden>
+          <a href="concrete-driveways.html">Driveways</a>
+          <a href="concrete-patios.html">Patios</a>
+          <a href="commercial-concrete.html">Commercial concrete</a>
+          <a href="commercial-paving.html">Commercial paving</a>
+          <a href="services.html">All services</a>
+        </div>
+      </div>
+      <div class="mobile-acc">
+        <button type="button" class="mobile-acc-btn" aria-expanded="false" aria-controls="mobile-areas">Service Areas <span class="chevron" aria-hidden="true">▾</span></button>
+        <div class="mobile-acc-panel" id="mobile-areas" hidden>
+          <a href="rockwall-tx.html">Rockwall</a>
+          <a href="fate-tx.html">Fate</a>
+          <a href="royse-city-tx.html">Royse City</a>
+          <a href="lavon-tx.html">Lavon</a>
+          <a href="terrell-tx.html">Terrell</a>
+          <a href="service-areas.html">All areas</a>
+        </div>
+      </div>
       <a href="portfolio.html">Gallery</a>
       <a href="about.html">About</a>
       <a href="blog.html">Blog</a>
-      <a href="contact.html">Free Estimate</a>
+      <a href="contact.html" class="btn btn-red mobile-estimate">Free Estimate</a>
     </div>
   </header>
 <main id="main">
@@ -107,12 +117,18 @@
 <section class="section section-gray">
   <div class="container split">
     <div>
-      <h2>From prep to a finished patio</h2>
-      <p class="muted">Drag the slider to compare a real patio pour from this site’s photos: fresh concrete in the forms, then the finished slab. These are the same backyard, not a stock pair.</p>
+      <h2>From tear-out to a finished driveway</h2>
+      <p class="muted">Drag the slider to compare real photos from the same driveway job: the old driveway torn out, then the new broom-finished concrete.</p>
     </div>
     <div class="ba" data-ba>
-      <img src="images/before5.jpeg" alt="Fresh concrete patio still in the forms" width="1600" height="1200" />
-      <img class="ba-after" src="images/after2.jpeg" alt="Finished concrete patio behind the same brick home" width="1600" height="1200" />
+      <picture>
+        <source srcset="images/driveway-before-demo.webp" type="image/webp" />
+        <img class="ba-before-img" src="images/driveway-before-demo.jpeg" alt="Old driveway torn out before replacement" width="1200" height="1600" />
+      </picture>
+      <picture class="ba-after">
+        <source srcset="images/driveway-after-finished.webp" type="image/webp" />
+        <img class="ba-after-img" src="images/driveway-after-finished.jpeg" alt="New broom-finished concrete driveway" width="1200" height="1600" />
+      </picture>
       <div class="ba-handle" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>↔</span></div>
       <span class="ba-label before">Before</span>
       <span class="ba-label after">After</span>
