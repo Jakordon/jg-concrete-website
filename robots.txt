@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://majorconcretetx.com/sitemap.xml

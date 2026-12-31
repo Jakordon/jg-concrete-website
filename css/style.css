@@ -34,7 +34,7 @@ body {
   background: var(--white);
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 
 .container {
@@ -356,6 +356,8 @@ a { color: inherit; }
 }
 
 .stat { display: flex; flex-direction: column; gap: 5px; }
+a.stat { text-decoration: none; color: inherit; }
+a.stat:hover .stat-num { color: #fff; }
 
 .stat-num {
   font-size: 2rem;
@@ -421,6 +423,7 @@ a { color: inherit; }
 
 .about-headshot {
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center 16%;
